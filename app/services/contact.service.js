@@ -12,8 +12,10 @@ class ContactService {
 			address: payload.address,
 			phone: payload.phone,
 			favorite: payload.favorite,
+			gender: payload.gender,
+			job: payload.job,
 		}
-		// Remove undefined fields
+
 		Object.keys(contact).forEach(
 			(key) => contact[key] === undefined && delete contact[key]
 		)
@@ -37,7 +39,7 @@ class ContactService {
 
 	async findByName(name) {
 		return await this.find({
-			name: { $regex: new RegExp(new RegExp(name)), $options: 'i' },
+			name: { $regex: new RegExp(name), $options: 'i' },
 		})
 	}
 
